@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F8F5" />
+
+    <title>Coming Soon</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #f8f8f5;
+        --text: #20211f;
+        --muted: #777970;
+        --accent: #52745d;
+        --sans: 'Space Grotesk', sans-serif;
+        --mono: 'IBM Plex Mono', monospace;
+        --width: 680px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.65 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      .container {
+        width: min(var(--width), calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      main {
+        padding-top: 95px;
+      }
+
+      .header {
+        margin-bottom: 65px;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font: 10px var(--mono);
+        letter-spacing: 0.06em;
+      }
+
+      .nav a {
+        transition: color 0.2s ease;
+      }
+
+      .nav a:hover {
+        color: var(--accent);
+      }
+
+      .content {
+        max-width: 570px;
+      }
+
+      .eyebrow {
+        margin: 0 0 20px;
+        color: var(--accent);
+        font: 10px var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .heading {
+        margin: 0 0 17px;
+        font-size: 38px;
+        font-weight: 500;
+        letter-spacing: -1.8px;
+        line-height: 1.2;
+      }
+
+      .heading span {
+        color: var(--accent);
+      }
+
+      .message {
+        max-width: 470px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          width: calc(100% - 40px);
+        }
+
+        main {
+          padding-top: 65px;
+        }
+
+        .header {
+          margin-bottom: 55px;
+        }
+
+        .heading {
+          font-size: 33px;
+        }
+
+        .message {
+          font-size: 14px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="container">
+      <header class="header">
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html">← HOME</a>
+          <span>WORK IN PROGRESS</span>
+        </nav>
+      </header>
+
+      <section class="content">
+        <p class="eyebrow">A LITTLE UPDATE · 404</p>
+
+        <h1 class="heading">Ooops! <span>Still cooking.</span></h1>
+
+        <p class="message">
+          This little corner of the internet is still being coded, tested and
+          occasionally broken. I'm working on getting things ready. Check back
+          soon!
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
