@@ -21,6 +21,14 @@
       rel="stylesheet"
     />
 
+    <link
+      rel="preload"
+      as="image"
+      href="assets/images/mikechikwanda.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -123,9 +131,11 @@
       .hero-image {
         display: block;
         width: 100%;
+        height: auto;
         aspect-ratio: 16 / 9;
         object-fit: cover;
         margin: 34px 0;
+        background: var(--line);
       }
 
       /* Personal story */
@@ -263,8 +273,13 @@
 
       <img
         class="hero-image"
-        src="assets/images/mikechikwanda.jpeg"
-        alt="Mike Chikwanda"
+        src="assets/images/mikechikwanda.webp"
+        alt="Portrait of Mike Chikwanda"
+        width="1200"
+        height="675"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
       />
 
       <section class="story">
