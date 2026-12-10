@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F8F5" />
+
+    <title>About | Mike Chikwanda</title>
+
+    <meta
+      name="description"
+      content="I love money, numbers and making sense of data. Here's a little about Mike Chikwanda: a BCom in Economics, a PGDip in Data Science, and tons of energy for finance and analytics."
+    />
+
+    <link rel="canonical" href="https://mikechikwanda.com/about.html" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+    <style>
+      :root {
+        --bg: #f8f8f5;
+        --text: #20211f;
+        --muted: #777970;
+        --accent: #52745d;
+        --line: #dadbd5;
+        --sans: 'Space Grotesk', sans-serif;
+        --mono: 'IBM Plex Mono', monospace;
+        --width: 680px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.65 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: var(--accent);
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      .container {
+        width: min(var(--width), calc(100% - 48px));
+        margin-inline: auto;
+        padding-top: 95px;
+        padding-bottom: 80px;
+      }
+
+      /* Navigation */
+
+      .back {
+        display: inline-block;
+        color: var(--muted);
+        font: 10px var(--mono);
+        letter-spacing: 0.06em;
+        transition: color 0.2s ease;
+      }
+
+      /* Header */
+
+      .header {
+        margin: 36px 0 30px;
+      }
+
+      .page-meta,
+      .section-title {
+        margin: 0 0 17px;
+        color: var(--muted);
+        font: 500 10px var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .page-title {
+        margin: 0 0 14px;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -1.4px;
+        line-height: 1.2;
+      }
+
+      .intro {
+        max-width: 570px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      /* Featured image */
+
+      .hero-image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        margin: 34px 0;
+      }
+
+      /* Personal story */
+
+      .story {
+        margin: 40px 0;
+      }
+
+      .story p {
+        margin: 0 0 20px;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+
+      .story p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Divider */
+
+      .rule {
+        height: 1px;
+        background: var(--line);
+        margin: 34px 0;
+      }
+
+      /* Education */
+
+      .section-title {
+        margin-bottom: 18px;
+      }
+
+      .qualifications {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+      }
+
+      .qualification-name {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .qualification-detail {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      /* Closing */
+
+      .closing {
+        margin: 35px 0;
+        color: var(--text);
+        font-size: 15px;
+        line-height: 1.65;
+        font-style: normal;
+      }
+
+      /* Footer */
+
+      .footer {
+        margin-top: 55px;
+        color: var(--muted);
+        font: 10px var(--mono);
+        letter-spacing: 0.05em;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 600px) {
+        .container {
+          width: calc(100% - 40px);
+          padding-top: 65px;
+        }
+
+        .header {
+          margin-top: 30px;
+          margin-bottom: 30px;
+        }
+
+        .page-title {
+          font-size: 25px;
+        }
+
+        .intro {
+          font-size: 15px;
+        }
+
+        .hero-image {
+          margin: 30px 0;
+        }
+
+        .story {
+          margin: 34px 0;
+        }
+
+        .rule {
+          margin: 30px 0;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .container {
+          width: calc(100% - 32px);
+          padding-top: 48px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="container">
+      <a class="back" href="index.html">← BACK HOME</a>
+
+      <header class="header">
+        <p class="page-meta">A LITTLE ABOUT ME</p>
+
+        <h1 class="page-title">Hello, I'm Mike.</h1>
+
+        <p class="intro">Data, finance, training and everything in between.</p>
+      </header>
+
+      <img
+        class="hero-image"
+        src="assets/images/mikechikwanda.jpeg"
+        alt="Mike Chikwanda"
+      />
+
+      <section class="story">
+        <p>
+          Love money, you're greedy. Love numbers, you're boring. Love both, and
+          you're probably a data scientist. At least, that's what I tell myself.
+        </p>
+
+        <p>
+          Finance is the love of my life. Perhaps it's my Economics background,
+          but I've always been fascinated by money and how it moves. Add data
+          science to the mix, and I get to solve some exciting real-world
+          problems, from credit risk and fraud detection to everything in
+          between.
+        </p>
+
+        <p>
+          I'm no genius (obviously), but I love sharing what I know, what I'm
+          still figuring out, and hopefully making data science a little more
+          fun to learn.
+        </p>
+      </section>
+
+      <div class="rule"></div>
+
+      <section class="education">
+        <h2 class="section-title">EDUCATION &amp; QUALIFICATIONS</h2>
+
+        <div class="qualifications">
+          <div class="qualification">
+            <div class="qualification-name">Data Science (PGDip)</div>
+            <div class="qualification-detail">Stadio · 2027</div>
+          </div>
+
+          <div class="qualification">
+            <div class="qualification-name">Bcom Economics (Hons)</div>
+            <div class="qualification-detail">
+              Midlands State University · 2014
+            </div>
+          </div>
+
+          <div class="qualification">
+            <div class="qualification-name">
+              CS50's Introduction to Computer Science
+            </div>
+            <div class="qualification-detail">Harvard University · 2024</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="rule"></div>
+
+      <p class="closing">
+        Turns out, there's still a whole lot I'm figuring out!
+      </p>
+
+      <p class="footer">MIKE CHIKWANDA · ABOUT</p>
+    </main>
+  </body>
+</html>
