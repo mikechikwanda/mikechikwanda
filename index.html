@@ -9,353 +9,134 @@
 
     <meta
       name="description"
-      content="Welcome to my portfolio! I'm Mike Chikwanda, and I share the cool stuff I'm building (and breaking) as I grow my career in data science, finance and training. Expect a little credit risk, fraud analytics, and plenty of curiosity along the way."
+      content="This is basically my little corner of the internet where I share stuff I'm building, breaking and (sometimes) fixing. Mostly around data science and financial analytics."
     />
 
     <link rel="canonical" href="https://mikechikwanda.com/" />
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
+    <!-- Global stylesheet -->
+    <link rel="stylesheet" href="/assets/css/style.css" />
+
+    <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="shortcut icon" href="/favicon.ico" />
-
-    <style>
-      :root {
-        --bg: #f8f8f5;
-        --text: #20211f;
-        --muted: #777970;
-        --accent: #52745d;
-        --line: #dadbd5;
-        --sans: 'Space Grotesk', sans-serif;
-        --mono: 'IBM Plex Mono', monospace;
-        --width: 680px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 24px;
-      }
-
-      body {
-        min-height: 100vh;
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font: 15px/1.65 var(--sans);
-        -webkit-font-smoothing: antialiased;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      a:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 4px;
-      }
-
-      .container {
-        width: min(var(--width), calc(100% - 48px));
-        margin-inline: auto;
-      }
-
-      main {
-        padding-top: 95px;
-      }
-
-      /* Header */
-
-      .header {
-        margin-bottom: 36px;
-      }
-
-      .name {
-        margin: 0 0 25px;
-        font-size: 27px;
-        font-weight: 500;
-        letter-spacing: -1.4px;
-        line-height: 1.2;
-      }
-
-      .nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 12px;
-        font: 10px var(--mono);
-        letter-spacing: 0.06em;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 25px;
-      }
-
-      .nav a,
-      .project-title,
-      .contact-link {
-        transition: color 0.2s ease;
-      }
-
-      .nav a:hover,
-      .project-link:hover .project-title,
-      .contact-link:hover {
-        color: var(--accent);
-      }
-
-      .rule {
-        height: 1px;
-        background: var(--line);
-      }
-
-      /* Intro */
-
-      .intro {
-        max-width: 570px;
-        margin-bottom: 65px;
-      }
-
-      .intro p {
-        margin: 0;
-        font-size: 16px;
-        line-height: 1.8;
-      }
-
-      /* Sections */
-
-      .section-title {
-        margin: 0 0 17px;
-        font: 500 10px var(--mono);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      /* Work */
-
-      .work {
-        margin-bottom: 65px;
-      }
-
-      .projects {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        counter-reset: project;
-      }
-
-      .projects li {
-        counter-increment: project;
-        border-top: 1px solid var(--line);
-      }
-
-      .projects li:last-child {
-        border-bottom: 1px solid var(--line);
-      }
-
-      .project-link {
-        display: grid;
-        grid-template-columns: 30px minmax(0, 1fr) 16px;
-        align-items: center;
-        gap: 12px;
-        padding: 17px 0;
-      }
-
-      .project-number {
-        color: var(--accent);
-        font: 500 10px var(--mono);
-      }
-
-      .project-number::before {
-        content: '0' counter(project);
-      }
-
-      .project-title {
-        font-size: 15px;
-        font-weight: 400;
-        letter-spacing: -0.25px;
-        line-height: 1.5;
-      }
-
-      .project-arrow,
-      .contact-arrow {
-        color: var(--muted);
-        font: 12px var(--mono);
-      }
-
-      .project-link:hover .project-arrow {
-        color: var(--accent);
-      }
-
-      /* Contact */
-
-      .contact {
-        margin-bottom: 70px;
-      }
-
-      .contact-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px 27px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .contact-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        font-size: 13px;
-      }
-
-      /* Responsive */
-
-      @media (max-width: 600px) {
-        .container {
-          width: calc(100% - 40px);
-        }
-
-        main {
-          padding-top: 65px;
-        }
-
-        .name {
-          margin-bottom: 23px;
-          font-size: 25px;
-        }
-
-        .header {
-          margin-bottom: 30px;
-        }
-
-        .intro {
-          margin-bottom: 53px;
-        }
-
-        .intro p {
-          font-size: 15px;
-        }
-
-        .work {
-          margin-bottom: 55px;
-        }
-
-        .project-link {
-          grid-template-columns: 25px minmax(0, 1fr) 14px;
-          gap: 10px;
-          padding: 16px 0;
-        }
-
-        .project-title {
-          font-size: 14px;
-        }
-
-        .contact {
-          margin-bottom: 55px;
-        }
-      }
-
-      @media (max-width: 360px) {
-        .container {
-          width: calc(100% - 32px);
-        }
-
-        main {
-          padding-top: 48px;
-        }
-
-        .nav-links {
-          gap: 16px;
-        }
-
-        .project-title {
-          font-size: 13px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-          transition: none !important;
-        }
-      }
-    </style>
   </head>
 
-  <body>
+  <body class="page-home">
     <main class="container">
+      <!-- Header -->
       <header class="header">
         <h1 class="name">Mike Chikwanda</h1>
 
-        <nav class="nav" aria-label="Main navigation">
-          <a href="#intro">INTRO</a>
+        <nav class="nav" aria-label="Biography navigation">
+          <span class="nav-bio">BIO</span>
 
           <div class="nav-links">
-            <a href="about.html">BIO</a>
-            <a href="#stuff">STUFF</a>
-            <a href="#chat">CHAT</a>
+            <button
+              class="nav-current bio-toggle"
+              type="button"
+              id="here-tab"
+              aria-pressed="true"
+            >
+              HERE
+            </button>
+
+            <button
+              class="bio-toggle"
+              type="button"
+              id="there-tab"
+              aria-pressed="false"
+              aria-controls="there-content"
+            >
+              THERE
+            </button>
           </div>
         </nav>
 
         <div class="rule"></div>
       </header>
 
+      <!-- Introduction -->
       <section class="intro" id="intro">
-        <p>
-          Bonjour 👋🏾,<br /><br />
-          This is basically my little corner of the internet where I share stuff
-          I'm building, breaking and (sometimes) fixing. Mostly around data
-          science, credit risk, fraud analytics and everything in between.
-        </p>
+        <div class="bio-panel">
+          <p>Hello, world! 👋🏾</p>
+
+          <p>
+            This is basically my little corner of the internet where I share
+            stuff I'm building, breaking and (sometimes) fixing. Mostly around
+            data science and financial analytics.
+          </p>
+        </div>
+
+        <div id="there-content" hidden>
+          <p>
+            I've always been fascinated by finance, economics and how money
+            moves. That's actually what got me into Economics in the first
+            place. During my degree, I got to explore things like econometrics,
+            investment analysis and forecasting, which only made me more curious
+            about how we make sense of the world through numbers
+          </p>
+
+          <p>
+            And then came that <em>aha!</em> moment. I discovered data science.
+            Wooo! Suddenly, things got even more interesting. Put finance and
+            data science together, and you get to work on some of the most
+            exciting problems out there...credit risk modelling, fraud detection
+            and plenty of cool things in between.
+          </p>
+
+          <p>
+            But above all, I enjoy sharing what I know, learning along the way,
+            and hopefully making data science feel a little less like rocket
+            science!
+          </p>
+
+          <p>Turns out, teaching and learning aren't mutually exclusive!</p>
+        </div>
       </section>
 
+      <!-- Selected work -->
       <section class="work" id="stuff">
         <h2 class="section-title">STUFF</h2>
 
         <ol class="projects">
           <li>
-            <a class="project-link" href="404.html">
+            <a class="project-link" href="/coming-soon.html">
               <span class="project-number" aria-hidden="true"></span>
               <span class="project-title">
-                Credit Risk Modelling &amp; Probability of Default
+                Credit Risk Modelling &amp; Default Prediction
               </span>
               <span class="project-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
 
           <li>
-            <a class="project-link" href="404.html">
+            <a class="project-link" href="/coming-soon.html">
               <span class="project-number" aria-hidden="true"></span>
               <span class="project-title">
-                Fraud Detection &amp; Transaction Analytics
+                Fraud Detection &amp; Transaction Analysis
               </span>
               <span class="project-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
 
           <li>
-            <a class="project-link" href="404.html">
+            <a class="project-link" href="/coming-soon.html">
               <span class="project-number" aria-hidden="true"></span>
               <span class="project-title">
-                Credit Risk Monitoring &amp; Model Performance
+                Model Monitoring &amp; Drift Detection
               </span>
               <span class="project-arrow" aria-hidden="true">↗</span>
             </a>
@@ -363,8 +144,9 @@
         </ol>
       </section>
 
-      <section class="contact" id="chat">
-        <h2 class="section-title">CHAT</h2>
+      <!-- Elsewhere -->
+      <section class="contact" id="elsewhere">
+        <h2 class="section-title">ELSEWHERE</h2>
 
         <ul class="contact-links">
           <li>
@@ -372,7 +154,8 @@
               class="contact-link"
               href="mailto:hello@mikechikwanda.com?subject=Hello%20Mike"
             >
-              Email <span class="contact-arrow" aria-hidden="true">↗</span>
+              Email
+              <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
 
@@ -383,7 +166,8 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              LinkedIn <span class="contact-arrow" aria-hidden="true">↗</span>
+              LinkedIn
+              <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
 
@@ -394,11 +178,38 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub <span class="contact-arrow" aria-hidden="true">↗</span>
+              GitHub
+              <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
         </ul>
       </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="rule"></div>
+        <p>© MIKE CHIKWANDA. THAT'S ALL FOR NOW.</p>
+      </footer>
     </main>
+
+    <!-- Biography toggle -->
+    <script>
+      const hereTab = document.getElementById('here-tab');
+      const thereTab = document.getElementById('there-tab');
+      const thereContent = document.getElementById('there-content');
+
+      function toggleBio(showThere) {
+        thereContent.hidden = !showThere;
+
+        hereTab.classList.toggle('nav-current', !showThere);
+        thereTab.classList.toggle('nav-current', showThere);
+
+        hereTab.setAttribute('aria-pressed', String(!showThere));
+        thereTab.setAttribute('aria-pressed', String(showThere));
+      }
+
+      hereTab.addEventListener('click', () => toggleBio(false));
+      thereTab.addEventListener('click', () => toggleBio(true));
+    </script>
   </body>
 </html>

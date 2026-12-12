@@ -3,9 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F8F8F5" />
-    <title>Project Title — Mike Chikwanda</title>
 
+    <title>Project Title | Mike Chikwanda</title>
+    <meta
+      name="description"
+      content="A short description of this project and what it explores."
+    />
+
+    <link
+      rel="canonical"
+      href="https://mikechikwanda.com/projects/project-template.html"
+    />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,181 +23,138 @@
       rel="stylesheet"
     />
 
-    <style>
-      :root {
-        --bg: #f8f8f5;
-        --text: #20211f;
-        --muted: #777970;
-        --accent: #52745d;
-        --line: #dadbd5;
-        --sans: 'Space Grotesk', sans-serif;
-        --mono: 'IBM Plex Mono', monospace;
-        --width: 680px;
-      }
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
 
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: var(--sans);
-        line-height: 1.7;
-      }
-
-      .container {
-        width: min(var(--width), calc(100% - 40px));
-        margin: 0 auto;
-        padding: 48px 0 80px;
-      }
-
-      .back {
-        color: var(--muted);
-        font: 11px var(--mono);
-        text-decoration: none;
-        letter-spacing: 0.04em;
-      }
-
-      .back:hover,
-      a:hover {
-        color: var(--accent);
-      }
-
-      header {
-        margin: 52px 0 34px;
-      }
-
-      .project-meta,
-      .section-title {
-        color: var(--muted);
-        font: 11px var(--mono);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-      }
-
-      .project-title {
-        margin: 14px 0;
-        font-size: clamp(28px, 6vw, 42px);
-        font-weight: 500;
-        line-height: 1.2;
-        letter-spacing: -0.04em;
-      }
-
-      .intro {
-        max-width: 580px;
-        color: var(--muted);
-        font-size: 16px;
-      }
-
-      .rule {
-        height: 1px;
-        background: var(--line);
-        margin: 34px 0;
-      }
-
-      .section {
-        margin: 34px 0;
-      }
-
-      .section-title {
-        margin-bottom: 10px;
-      }
-
-      .section p {
-        margin: 0;
-        font-size: 15px;
-      }
-
-      .toolkit {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 18px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        color: var(--muted);
-        font-size: 14px;
-      }
-
-      .github {
-        display: inline-block;
-        margin-top: 8px;
-        color: var(--accent);
-        font: 11px var(--mono);
-        letter-spacing: 0.04em;
-        text-decoration: none;
-      }
-
-      @media (max-width: 600px) {
-        .container {
-          padding-top: 32px;
-        }
-
-        header {
-          margin-top: 42px;
-        }
-      }
-    </style>
+    <!-- Global stylesheet -->
+    <link rel="stylesheet" href="/assets/css/style.css" />
   </head>
 
-  <body>
-    <main class="container">
-      <a class="back" href="index.html#stuff">← BACK TO STUFF</a>
+  <body class="page-project">
+    <main class="container reading-width">
+      <!-- Back navigation -->
+      <a class="project-back" href="/#stuff"> ← BACK TO STUFF </a>
 
-      <header>
-        <p class="project-meta">PROJECT 01</p>
-        <h1 class="project-title">Project Title</h1>
-        <p class="intro">
-          A short introduction explaining what the project does and why it
-          matters. Keep it to two or three sentences.
+      <!-- Project introduction -->
+      <header class="project-header">
+        <div class="project-meta">
+          <span>PROJECT · 01</span>
+          <span>DATA SCIENCE</span>
+        </div>
+
+        <h1 class="project-heading">Project Title</h1>
+
+        <p class="project-intro">
+          A short introduction to the project. Explain what you set out to
+          investigate, the problem you were trying to solve, and why it matters.
         </p>
       </header>
 
-      <div class="rule"></div>
-
-      <section class="section">
-        <h2 class="section-title">THE PROBLEM</h2>
-        <p>What were you trying to understand, solve or improve?</p>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">THE APPROACH</h2>
-        <p>
-          Briefly explain the method, model or analysis. Highlight the most
-          interesting part rather than documenting every step.
-        </p>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">KEY TAKEAWAY</h2>
-        <p>
-          Share the main finding, result or lesson. Add a meaningful metric if
-          you have one.
-        </p>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">BUILT WITH</h2>
-        <ul class="toolkit">
-          <li>Python</li>
-          <li>SQL</li>
-          <li>Pandas</li>
-          <li>Scikit-learn</li>
-        </ul>
-      </section>
+      <!-- Featured project image -->
+      <figure class="figure project-hero">
+        <img
+          src="/assets/images/project-01.webp"
+          alt="A visualisation or screenshot from the project"
+          width="1200"
+          height="800"
+          loading="eager"
+        />
+        <figcaption>
+          A brief caption describing what the image shows.
+        </figcaption>
+      </figure>
 
       <div class="rule"></div>
 
-      <a
-        class="github"
-        href="YOUR_GITHUB_PROJECT_URL"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        VIEW PROJECT ON GITHUB ↗
-      </a>
+      <!-- Project content -->
+      <article class="article">
+        <section>
+          <h2>THE PROBLEM</h2>
+
+          <p>
+            Describe the problem or question behind the project. Provide enough
+            context for someone unfamiliar with the topic to understand what you
+            were trying to solve.
+          </p>
+        </section>
+
+        <div class="rule"></div>
+
+        <section>
+          <h2>THE APPROACH</h2>
+
+          <p>
+            Explain how you approached the problem, the data you worked with,
+            and the methods you used.
+          </p>
+
+          <p>
+            You can also explain important decisions, challenges you
+            encountered, and how you worked through them.
+          </p>
+
+          <ul>
+            <li>Data collection and preparation</li>
+            <li>Exploratory data analysis</li>
+            <li>Model development and evaluation</li>
+            <li>Interpretation of results</li>
+          </ul>
+        </section>
+
+        <div class="rule"></div>
+
+        <section>
+          <h2>KEY TAKEAWAY</h2>
+
+          <p>
+            Summarise the most important finding or lesson from the project.
+            Focus on what the results revealed and what someone could take away
+            from the work.
+          </p>
+        </section>
+
+        <div class="rule"></div>
+
+        <section>
+          <h2>BUILT WITH</h2>
+
+          <p>Python · Pandas · Scikit-learn · SQL · Matplotlib</p>
+        </section>
+      </article>
+
+      <div class="rule"></div>
+
+      <!-- Project details -->
+      <section class="project-details">
+        <div>
+          <span class="project-detail-label">TYPE</span>
+          <span class="project-detail-value">Data Science</span>
+        </div>
+
+        <div>
+          <span class="project-detail-label">STATUS</span>
+          <span class="project-detail-value">Completed</span>
+        </div>
+      </section>
+
+      <!-- Source code -->
+      <div class="project-source">
+        <a
+          href="https://github.com/yourusername/your-repository"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          VIEW SOURCE ON GITHUB ↗
+        </a>
+      </div>
+
+      <div class="rule"></div>
+
+      <!-- Footer -->
+      <footer class="project-footer">
+        <a href="/#stuff">← BACK TO ALL PROJECTS</a>
+        <span>© MIKE CHIKWANDA</span>
+      </footer>
     </main>
   </body>
 </html>

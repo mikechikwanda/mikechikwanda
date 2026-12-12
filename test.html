@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F8F5" />
+
+    <title>Credit Risk Modelling — Mike Chikwanda</title>
+
+    <meta
+      name="description"
+      content="An investigation into credit risk modelling and borrower default prediction."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #f8f8f5;
+        --text: #20211f;
+        --muted: #777970;
+        --accent: #52745d;
+        --line: #dadbd5;
+
+        --sans: 'Space Grotesk', sans-serif;
+        --mono: 'IBM Plex Mono', monospace;
+
+        --width: 680px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 30px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.75 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      .container {
+        width: min(var(--width), calc(100% - 40px));
+        margin-inline: auto;
+        padding: 42px 0 70px;
+      }
+
+      /* Publication header */
+
+      .site-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 13px;
+        border-bottom: 1px solid var(--line);
+
+        font: 10px var(--mono);
+        letter-spacing: 0.06em;
+      }
+
+      .site-name {
+        font-weight: 500;
+      }
+
+      .site-label {
+        color: var(--muted);
+      }
+
+      /* Article */
+
+      .article-header {
+        margin: 75px 0 55px;
+      }
+
+      .article-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+
+        color: var(--muted);
+        font: 10px var(--mono);
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      .article-title {
+        max-width: 620px;
+        margin: 22px 0 16px;
+
+        font-size: clamp(30px, 6vw, 43px);
+        font-weight: 500;
+        line-height: 1.18;
+        letter-spacing: -0.045em;
+      }
+
+      .article-intro {
+        max-width: 550px;
+        margin: 0;
+
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .article-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        margin-top: 26px;
+
+        color: var(--muted);
+        font: 10px var(--mono);
+        letter-spacing: 0.04em;
+      }
+
+      .rule {
+        height: 1px;
+        background: var(--line);
+      }
+
+      /* Article content */
+
+      .article-body {
+        padding-top: 15px;
+      }
+
+      .article-section {
+        margin: 48px 0;
+      }
+
+      .section-label {
+        margin: 0 0 17px;
+
+        color: var(--muted);
+        font: 10px var(--mono);
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      .article-section h2 {
+        margin: 0 0 16px;
+        font-size: 21px;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: -0.4px;
+      }
+
+      .article-section p {
+        margin: 0 0 17px;
+        font-size: 15px;
+        line-height: 1.85;
+      }
+
+      .article-section p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Figures */
+
+      .figure {
+        margin: 30px 0;
+      }
+
+      .figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .figure figcaption {
+        margin-top: 11px;
+
+        color: var(--muted);
+        font: 10px/1.7 var(--mono);
+      }
+
+      /* Lists */
+
+      .article-list {
+        padding-left: 20px;
+      }
+
+      .article-list li {
+        margin-bottom: 8px;
+        padding-left: 5px;
+      }
+
+      /* Toolkit */
+
+      .toolkit {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px 20px;
+
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        color: var(--muted);
+        font: 11px var(--mono);
+      }
+
+      /* References */
+
+      .references {
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .references li {
+        margin-bottom: 10px;
+      }
+
+      /* Footer */
+
+      .article-footer {
+        margin-top: 60px;
+      }
+
+      .source-link {
+        display: inline-block;
+        margin-top: 22px;
+
+        color: var(--accent);
+        font: 10px var(--mono);
+        letter-spacing: 0.06em;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 35px;
+
+        color: var(--muted);
+        font: 10px var(--mono);
+        letter-spacing: 0.05em;
+      }
+
+      .back-link:hover,
+      .source-link:hover {
+        color: var(--accent);
+      }
+
+      .copyright {
+        margin-top: 32px;
+        color: var(--muted);
+        font: 10px var(--mono);
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding-top: 30px;
+        }
+
+        .article-header {
+          margin-top: 55px;
+        }
+
+        .article-section {
+          margin: 40px 0;
+        }
+
+        .article-section h2 {
+          font-size: 19px;
+        }
+
+        .article-intro {
+          font-size: 15px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="container">
+      <div class="site-header">
+        <a href="/" class="site-name">MIKE CHIKWANDA</a>
+        <span class="site-label">INDEPENDENT STUDIES</span>
+      </div>
+
+      <article>
+        <header class="article-header">
+          <div class="article-meta">
+            <span>STUDY NO. 001</span>
+            <span>FINANCIAL ANALYTICS</span>
+          </div>
+
+          <h1 class="article-title">
+            Credit Risk Modelling & Default Prediction
+          </h1>
+
+          <p class="article-intro">
+            An investigation into borrower default prediction, exploring
+            statistical methods and machine learning approaches to credit risk
+            assessment.
+          </p>
+
+          <div class="article-details">
+            <span>TOOLS: PYTHON, SQL</span>
+            <span>STATUS: IN PROGRESS</span>
+          </div>
+        </header>
+
+        <div class="rule"></div>
+
+        <div class="article-body">
+          <section class="article-section">
+            <p class="section-label">01 / CONTEXT</p>
+
+            <h2>The problem</h2>
+
+            <p>
+              Introduce the financial problem and explain why it matters.
+              Establish the context before discussing the technical
+              implementation.
+            </p>
+          </section>
+
+          <section class="article-section">
+            <p class="section-label">02 / DATA</p>
+
+            <h2>Understanding the data</h2>
+
+            <p>
+              Describe the dataset, its characteristics, limitations and the
+              exploratory analysis.
+            </p>
+
+            <figure class="figure">
+              <img
+                src="/assets/images/credit-risk/distribution.png"
+                alt="Distribution of credit risk dataset variables"
+                loading="lazy"
+              />
+              <figcaption>
+                FIGURE 01 — Distribution of selected variables.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="article-section">
+            <p class="section-label">03 / METHODOLOGY</p>
+
+            <h2>Approach and implementation</h2>
+
+            <p>
+              Discuss preprocessing, feature engineering, model selection and
+              validation.
+            </p>
+          </section>
+
+          <section class="article-section">
+            <p class="section-label">04 / FINDINGS</p>
+
+            <h2>Results and interpretation</h2>
+
+            <p>
+              Present measured results and explain what they reveal about the
+              original problem.
+            </p>
+          </section>
+
+          <section class="article-section">
+            <p class="section-label">05 / DISCUSSION</p>
+
+            <h2>Limitations and further work</h2>
+
+            <p>
+              Discuss assumptions, weaknesses and possible improvements to the
+              investigation.
+            </p>
+          </section>
+
+          <section class="article-section">
+            <p class="section-label">TOOLS & TECHNOLOGIES</p>
+
+            <ul class="toolkit">
+              <li>PYTHON</li>
+              <li>PANDAS</li>
+              <li>SCIKIT-LEARN</li>
+              <li>SQL</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="rule"></div>
+
+        <footer class="article-footer">
+          <a
+            class="source-link"
+            href="YOUR_GITHUB_PROJECT_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            VIEW SOURCE CODE ON GITHUB ↗
+          </a>
+
+          <br />
+
+          <a class="back-link" href="/#stuff"> ← BACK TO STUDIES </a>
+
+          <p class="copyright">© 2026 MIKE CHIKWANDA.</p>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
