@@ -3,28 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F8F8F5" />
 
-    <title>Mike Chikwanda | Data Science (Finance)</title>
+    <!-- SEO -->
+    <title>Mike Chikwanda | Data Scientist</title>
 
     <meta
       name="description"
-      content="This is basically my little corner of the internet where I share stuff I'm building, breaking and (sometimes) fixing. Mostly around data science and financial analytics."
+      content="Mike Chikwanda is a data scientist focused on machine learning, data analysis, predictive modelling and practical problem-solving with data."
     />
+    <meta name="author" content="Mike Chikwanda" />
+    <meta name="theme-color" content="#F5F3EE" />
 
     <link rel="canonical" href="https://mikechikwanda.com/" />
 
-    <!-- Fonts -->
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mike Chikwanda" />
+    <meta property="og:title" content="Mike Chikwanda | Data Scientist" />
+    <meta
+      property="og:description"
+      content="Data science, machine learning, data analysis and practical problem-solving."
+    />
+    <meta property="og:url" content="https://mikechikwanda.com/" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Mike Chikwanda | Data Scientist" />
+    <meta
+      name="twitter:description"
+      content="Data science, machine learning, data analysis and practical problem-solving."
+    />
+
+    <!-- Google Fonts: New Design -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Global stylesheet -->
-    <link rel="stylesheet" href="/assets/css/style.css" />
+    <!-- Global Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css" />
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -32,184 +51,286 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="shortcut icon" href="/favicon.ico" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mike Chikwanda",
+        "url": "https://mikechikwanda.com/",
+        "jobTitle": "Data Scientist",
+        "description": "Data Scientist focused on machine learning, data analysis, predictive modelling and practical problem-solving.",
+        "sameAs": [
+          "https://www.linkedin.com/in/mike-chikwanda/",
+          "https://github.com/mikechikwanda/"
+        ],
+        "knowsAbout": [
+          "Data Science",
+          "Machine Learning",
+          "Data Analysis",
+          "Predictive Modelling",
+          "Statistical Analysis",
+          "Data Visualisation"
+        ]
+      }
+    </script>
   </head>
 
-  <body class="page-home">
-    <main class="container">
-      <!-- Header -->
-      <header class="header">
-        <h1 class="name">Mike Chikwanda</h1>
+  <body>
+    <div class="container">
+      <!-- NAVIGATION -->
+      <nav>
+        <a href="#" class="logo">MIKE CHIKWANDA >> PORTFOLIO</a>
 
-        <nav class="nav" aria-label="Biography navigation">
-          <span class="nav-bio">BIO</span>
+        <div class="nav-links">
+          <a href="#about">BIO</a>
+          <a href="#work">WORK</a>
+          <a href="#notes">NOTES</a>
+          <a href="#contact">CHAT</a>
+        </div>
+      </nav>
 
-          <div class="nav-links">
-            <button
-              class="nav-current bio-toggle"
-              type="button"
-              id="here-tab"
-              aria-pressed="true"
-            >
-              HERE
-            </button>
+      <main>
+        <!-- HERO -->
+        <header class="hero">
+          <p class="eyebrow">
+            DATA SCIENTIST / DATA SCIENCE (PGDIP) / BCOM ECONOMICS (HONS)
+          </p>
 
-            <button
-              class="bio-toggle"
-              type="button"
-              id="there-tab"
-              aria-pressed="false"
-              aria-controls="there-content"
-            >
-              THERE
-            </button>
+          <h1>
+            Mike<br />
+            Chikwanda.
+          </h1>
+
+          <p class="hero-subtitle">
+            Making sense of data. Finding meaning in numbers.
+          </p>
+
+          <p class="hero-description">
+            An independent collection of work and thinking at the intersection
+            of finance, economics and data science.
+          </p>
+
+          <div class="hero-bottom meta">
+            <span>ECONOMICS × DATA SCIENCE</span>
+            <span>
+              SCROLL TO EXPLORE
+              <span class="scroll-arrow" aria-hidden="true">↓</span>
+            </span>
           </div>
-        </nav>
+        </header>
 
-        <div class="rule"></div>
-      </header>
+        <!-- 01 / ABOUT -->
+        <section id="about">
+          <p class="label">01 / BIO</p>
 
-      <!-- Introduction -->
-      <section class="intro" id="intro">
-        <div class="bio-panel">
-          <p>Hello, world! 👋🏾</p>
+          <h2 class="section-heading">The Aha-Moment! <br /></h2>
 
-          <p>
-            This is basically my little corner of the internet where I share
-            stuff I'm building, breaking and (sometimes) fixing. Mostly around
-            data science and financial analytics.
+          <div class="description">
+            <p>
+              I've always been fascinated by how data can help solve financial
+              problems. That drew me to Economics. During my undergraduate
+              degree, I explored econometrics, investment analysis and
+              forecasting, which deepened my curiosity about making sense of the
+              financial world through numbers.
+            </p>
+
+            <p>
+              Then came the aha! moment: data science! Suddenly, things got even
+              more interesting. Put finance and data science in the same room,
+              and you get to do cool stuff like credit risk modelling, fraud
+              detection and plenty more.
+            </p>
+
+            <p>
+              Beyond the numbers, I enjoy sharing what I know, learning what I
+              don't, and hopefully making data science feel a little less like
+              rocket science.
+            </p>
+          </div>
+        </section>
+
+        <!-- 02 / SELECTED WORK -->
+        <section id="work">
+          <p class="label">02 / WORK</p>
+
+          <h2 class="section-heading">Learning by Building.</h2>
+
+          <p class="description section-intro">
+            A growing collection of data science and machine learning projects,
+            exploring ideas, building models and finding practical ways to make
+            sense of data.
           </p>
-        </div>
 
-        <div id="there-content" hidden>
-          <p>
-            I've always been fascinated by finance, economics and how money
-            moves. That's actually what got me into Economics in the first
-            place. During my degree, I got to explore things like econometrics,
-            investment analysis and forecasting, which only made me more curious
-            about how we make sense of the world through numbers
-          </p>
+          <div class="project-list">
+            <a href="coming-soon.html" class="project">
+              <span class="project-index">01</span>
 
-          <p>
-            And then came that <em>aha!</em> moment. I discovered data science.
-            Wooo! Suddenly, things got even more interesting. Put finance and
-            data science together, and you get to work on some of the most
-            exciting problems out there...credit risk modelling, fraud detection
-            and plenty of cool things in between.
-          </p>
+              <h3>Credit Risk Modelling & Default Prediction</h3>
 
-          <p>
-            But above all, I enjoy sharing what I know, learning along the way,
-            and hopefully making data science feel a little less like rocket
-            science!
-          </p>
+              <span class="project-tools">PYTHON / SCIKIT-LEARN ↗</span>
+            </a>
 
-          <p>Turns out, teaching and learning aren't mutually exclusive!</p>
-        </div>
-      </section>
+            <a href="coming-soon.html" class="project">
+              <span class="project-index">02</span>
 
-      <!-- Selected work -->
-      <section class="work" id="stuff">
-        <h2 class="section-title">STUFF</h2>
+              <h3>Fraud Detection & Transaction Analysis</h3>
 
-        <ol class="projects">
-          <li>
-            <a class="project-link" href="/coming-soon.html">
-              <span class="project-number" aria-hidden="true"></span>
-              <span class="project-title">
-                Credit Risk Modelling &amp; Default Prediction
+              <span class="project-tools">SQL / PYTHON / SCIKIT-LEARN ↗</span>
+            </a>
+
+            <a href="coming-soon.html" class="project">
+              <span class="project-index">03</span>
+
+              <h3>Model Monitoring & Drift Detection</h3>
+
+              <span class="project-tools">
+                PYTHON / SCIKIT-LEARN / EVIDENTLY ↗
               </span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
             </a>
-          </li>
 
-          <li>
-            <a class="project-link" href="/coming-soon.html">
-              <span class="project-number" aria-hidden="true"></span>
-              <span class="project-title">
-                Fraud Detection &amp; Transaction Analysis
-              </span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
+            <a href="coming-soon.html" class="project">
+              <span class="project-index">04</span>
+
+              <h3>Data Visualisation & Reporting</h3>
+
+              <span class="project-tools">SQL / POWER BI ↗</span>
             </a>
-          </li>
+          </div>
 
-          <li>
-            <a class="project-link" href="/coming-soon.html">
-              <span class="project-number" aria-hidden="true"></span>
-              <span class="project-title">
-                Model Monitoring &amp; Drift Detection
-              </span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        </ol>
-      </section>
+          <p class="section-footnote">
+            SELECTED PROJECTS · MORE WORK IN DEVELOPMENT
+          </p>
+        </section>
 
-      <!-- Elsewhere -->
-      <section class="contact" id="elsewhere">
-        <h2 class="section-title">ELSEWHERE</h2>
+        <!-- 03 / NOTES -->
+        <section id="notes">
+          <p class="label">03 / NOTES</p>
 
-        <ul class="contact-links">
-          <li>
-            <a
-              class="contact-link"
-              href="mailto:hello@mikechikwanda.com?subject=Hello%20Mike"
-            >
-              Email
-              <span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
+          <h2 class="section-heading">Things Worth Writing About</h2>
 
-          <li>
-            <a
-              class="contact-link"
-              href="https://www.linkedin.com/in/mike-chikwanda/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-              <span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
+          <p class="description section-intro">
+            A collection of my writings on data science and machine learning.
+            Exploring concepts, questioning assumptions and sharing ideas that
+            shape how I think about data.
+          </p>
 
-          <li>
-            <a
-              class="contact-link"
-              href="https://github.com/mikechikwanda/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-              <span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        </ul>
-      </section>
+          <div class="note-list">
+            <article class="note-item">
+              <div class="note-meta">
+                <span>NOTE 01</span>
+                <a href="./notes/beyond-accuracy.html">READ NOTE ↗</a>
+              </div>
 
-      <!-- Footer -->
-      <footer class="footer">
-        <div class="rule"></div>
-        <p>© MIKE CHIKWANDA. THAT'S ALL FOR NOW.</p>
+              <h3 class="note-title">
+                <a href="notes/beyond-accuracy.html">
+                  Beyond accuracy: evaluating a credit risk model.
+                </a>
+              </h3>
+
+              <p class="note-summary">
+                Why a model's accuracy tells only part of the story,
+                particularly when the cost of getting a prediction wrong
+                matters.
+              </p>
+            </article>
+
+            <article class="note-item">
+              <div class="note-meta">
+                <span>NOTE 02</span>
+                <a href="./notes/correlation-is-not-causation.html">
+                  READ NOTE ↗
+                </a>
+              </div>
+
+              <h3 class="note-title">
+                <a href="notes/correlation-is-not-causation.html">
+                  Correlation is not causation.
+                </a>
+              </h3>
+
+              <p class="note-summary">
+                Why relationships in data don't always tell us what is causing
+                what.
+              </p>
+            </article>
+
+            <article class="note-item">
+              <div class="note-meta">
+                <span>NOTE 03</span>
+                <a href="./notes/understanding-model-drift.html">
+                  READ NOTE ↗
+                </a>
+              </div>
+
+              <h3 class="note-title">
+                <a href="./notes/understanding-model-drift.html">
+                  Understanding model drift beyond the metrics.
+                </a>
+              </h3>
+
+              <p class="note-summary">
+                What happens when the patterns a model learned no longer reflect
+                the world it is trying to understand?
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 04 / TOOLKIT -->
+        <section id="toolkit">
+          <p class="label">04 / TOOLKIT</p>
+
+          <h2 class="section-heading">The Tools Behind the Thinking.</h2>
+
+          <p class="description">
+            Technologies and methods I use to investigate, analyse and
+            communicate data.
+          </p>
+
+          <div class="skills">
+            <span class="skill">SQL</span>
+            <span class="skill">PYTHON</span>
+            <span class="skill">NUMPY</span>
+            <span class="skill">PANDAS</span>
+            <span class="skill">MATPLOTLIB</span>
+            <span class="skill">SEABORN</span>
+            <span class="skill">JUPYTER</span>
+            <span class="skill">SCIKIT-LEARN</span>
+            <span class="skill">XGBOOST</span>
+            <span class="skill">STATSMODELS</span>
+            <span class="skill">POWER BI</span>
+            <span class="skill">GIT</span>
+          </div>
+        </section>
+
+        <!-- 05 / CONTACT -->
+        <section class="contact" id="contact">
+          <p class="label">05 / CHAT</p>
+
+          <h2>What's Next?</h2>
+
+          <p class="description">
+            Always open to interesting possibilities, good ideas and
+            conversations that lead somewhere.
+          </p>
+
+          <a
+            href="mailto:hello@mikechikwanda.com"
+            target="_blank"
+            class="email-link"
+          >
+            LET'S TALK ↗
+          </a>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer>
+        <span>© 2026 MIKE CHIKWANDA</span>
+        <span>LEARN / BUILD / REPEAT</span>
       </footer>
-    </main>
-
-    <!-- Biography toggle -->
-    <script>
-      const hereTab = document.getElementById('here-tab');
-      const thereTab = document.getElementById('there-tab');
-      const thereContent = document.getElementById('there-content');
-
-      function toggleBio(showThere) {
-        thereContent.hidden = !showThere;
-
-        hereTab.classList.toggle('nav-current', !showThere);
-        thereTab.classList.toggle('nav-current', showThere);
-
-        hereTab.setAttribute('aria-pressed', String(!showThere));
-        thereTab.setAttribute('aria-pressed', String(showThere));
-      }
-
-      hereTab.addEventListener('click', () => toggleBio(false));
-      thereTab.addEventListener('click', () => toggleBio(true));
-    </script>
+    </div>
   </body>
 </html>

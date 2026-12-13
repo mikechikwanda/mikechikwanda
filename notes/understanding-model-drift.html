@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F3EE" />
+
+    <!-- SEO -->
+    <title>Understanding Model Drift Beyond the Metrics | Mike Chikwanda</title>
+
+    <meta
+      name="description"
+      content="Learn what data drift and concept drift mean, why machine learning models can lose relevance over time, and why monitoring matters."
+    />
+    <meta name="author" content="Mike Chikwanda" />
+
+    <link
+      rel="canonical"
+      href="https://mikechikwanda.com/notes/understanding-model-drift.html"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_ZA" />
+    <meta property="og:site_name" content="Mike Chikwanda" />
+    <meta
+      property="og:title"
+      content="Understanding Model Drift Beyond the Metrics"
+    />
+    <meta
+      property="og:description"
+      content="Learn what data drift and concept drift mean, why machine learning models can lose relevance over time, and why monitoring matters."
+    />
+    <meta
+      property="og:url"
+      content="https://mikechikwanda.com/notes/understanding-model-drift.html"
+    />
+    <meta property="article:section" content="Machine Learning" />
+    <meta property="article:published_time" content="2026-12-13" />
+    <meta property="article:author" content="https://mikechikwanda.com/" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Understanding Model Drift Beyond the Metrics"
+    />
+    <meta
+      name="twitter:description"
+      content="Learn what data drift and concept drift mean, why machine learning models can lose relevance over time, and why monitoring matters."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Global Stylesheet -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Understanding Model Drift Beyond the Metrics",
+        "description": "Learn what data drift and concept drift mean, why machine learning models can lose relevance over time, and why monitoring matters.",
+        "articleSection": "Machine Learning",
+        "keywords": [
+          "Machine Learning",
+          "Model Drift",
+          "Data Drift",
+          "Concept Drift",
+          "Model Monitoring",
+          "Predictive Modelling"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Mike Chikwanda",
+          "url": "https://mikechikwanda.com/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Mike Chikwanda",
+          "url": "https://mikechikwanda.com/"
+        },
+        "datePublished": "2026-12-13",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://mikechikwanda.com/notes/understanding-model-drift.html"
+        },
+        "url": "https://mikechikwanda.com/notes/understanding-model-drift.html",
+        "inLanguage": "en-ZA",
+        "isAccessibleForFree": true
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="container">
+      <main id="main-content">
+        <article>
+          <!-- ARTICLE HEADER -->
+          <header class="article-hero">
+            <a
+              href="../index.html#notes"
+              class="article-back"
+              aria-label="Return to all notes"
+            >
+              ← ALL NOTES
+            </a>
+
+            <p class="article-kicker">
+              NOTE 03 / MACHINE LEARNING / MODEL MONITORING
+            </p>
+
+            <h1>Understanding model drift beyond the metrics.</h1>
+
+            <p class="article-deck">
+              What happens when the patterns a model learned no longer reflect
+              the world it is trying to understand?
+            </p>
+
+            <div class="article-meta">
+              <span>
+                BY MIKE CHIKWANDA /
+                <time datetime="2026-12-13">13 DECEMBER 2026</time>
+              </span>
+              <span>2 MIN READ</span>
+            </div>
+          </header>
+
+          <!-- OPENING STATEMENT -->
+          <div class="article-opening">
+            <p>
+              A machine learning model learns from data. It identifies patterns,
+              finds relationships and uses what it has learned to make
+              predictions about new observations.
+            </p>
+          </div>
+
+          <!-- ARTICLE BODY -->
+          <div class="article-body">
+            <p>
+              But here's the thing, the world doesn't stand still just because
+              we've finished training our model.
+            </p>
+
+            <p>
+              Imagine building a credit risk model using historical borrower
+              data. During development, it performs remarkably well. Its
+              predictions are reliable, the evaluation metrics look good, and
+              everyone is happy. Job done, right?
+            </p>
+
+            <p>Not quite.</p>
+
+            <p>
+              Over time, economic conditions change. Interest rates rise, living
+              costs increase, and customers' financial circumstances begin to
+              look different from those represented in the data the model was
+              trained on.
+            </p>
+
+            <p>The model is now operating in a slightly different world.</p>
+
+            <p>This is where model drift comes in.</p>
+
+            <p>
+              Data drift occurs when the distribution of incoming data changes
+              over time. Concept drift goes a step further: the relationship
+              between the input variables and the outcome we're trying to
+              predict changes.
+            </p>
+
+            <p>They're related, but not quite the same thing.</p>
+
+            <p>
+              And here's where things get interesting: a change in the data
+              doesn't automatically mean the model has become less accurate. But
+              it does give us a reason to pay attention.
+            </p>
+
+            <p>
+              This is why monitoring a model shouldn't stop at checking whether
+              its accuracy is still looking good. We need to keep an eye on
+              changes in the data, track relevant performance metrics and
+              investigate when something starts looking unusual.
+            </p>
+
+            <p>
+              Of course, retraining isn't always the answer. Sometimes the data
+              has changed, but the model is still doing its job perfectly well.
+              The important thing is understanding what's changed before
+              deciding what to do about it.
+            </p>
+
+            <p>
+              Building a model is only part of the work. Keeping it useful
+              requires ongoing attention.
+            </p>
+
+            <!-- CLOSING -->
+            <div class="article-closing">
+              <p>
+                A model doesn't know when the world has changed. Recognising
+                when it has and knowing what to do about it is our job.
+              </p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <!-- FOOTER -->
+      <footer>
+        <span>© 2026 MIKE CHIKWANDA</span>
+        <span>LEARN / BUILD / REPEAT</span>
+      </footer>
+    </div>
+  </body>
+</html>

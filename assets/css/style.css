@@ -1,65 +1,41 @@
 /* =========================================
-   MIKE CHIKWANDA
-   Global stylesheet
-========================================= */
+   MIKE CHIKWANDA — GLOBAL STYLESHEET
+   ========================================= */
 
-/* =========================================
-   1. DESIGN TOKENS
-========================================= */
+/* 01. DESIGN TOKENS
+   ----------------------------------------- */
 
 :root {
-  /* Colours */
-  --bg: #f8f8f5;
-  --text: #20211f;
-  --muted: #777970;
-  --accent: #52745d;
-  --line: #dadbd5;
+  --bg: #f5f3ee;
+  --text: #242421;
+  --muted: #6b6962;
+  --line: #d9d6ce;
 
-  /* Typography */
-  --sans: 'Space Grotesk', sans-serif;
   --mono: 'IBM Plex Mono', monospace;
+  --sans: 'Inter', sans-serif;
 
-  /* Layout */
-  --site-width: 620px;
-  --reading-width: 560px;
-
-  /* Spacing */
-  --space-xs: 8px;
-  --space-sm: 16px;
-  --space-md: 24px;
-  --space-lg: 36px;
-  --space-xl: 55px;
-  --space-2xl: 70px;
+  --content-width: 580px;
+  --page-gutter: 20px;
 }
 
-/* =========================================
-   2. RESET & BASE
-========================================= */
+/* 02. RESET & GLOBAL STYLES
+   ----------------------------------------- */
 
-*,
-*::before,
-*::after {
+* {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
-  scrollbar-gutter: stable;
 }
 
 body {
-  min-height: 100vh;
-  margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 15px/1.65 var(--sans);
+  font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
-}
-
-img {
-  display: block;
-  max-width: 100%;
 }
 
 a {
@@ -67,629 +43,1037 @@ a {
   text-decoration: none;
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-/* =========================================
-   3. SHARED LAYOUT
-========================================= */
-
 .container {
-  width: min(var(--site-width), calc(100% - 40px));
-  margin-inline: auto;
+  width: min(100% - (var(--page-gutter) * 2), var(--content-width));
+  margin: auto;
 }
 
-.reading-width {
-  max-width: var(--reading-width);
-}
+/* 03. SHARED TYPOGRAPHY
+   ----------------------------------------- */
 
-.rule {
-  height: 1px;
-  background: var(--line);
-}
-
-/* =========================================
-   4. SHARED TYPOGRAPHY
-========================================= */
-
-.section-title,
-.page-meta,
-.eyebrow {
-  margin: 0 0 17px;
-  color: var(--muted);
-  font: 500 10px var(--mono);
-  letter-spacing: 0.08em;
+.logo,
+.nav-links,
+.label,
+.meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.page-title {
-  margin: 0 0 14px;
-  font-size: 27px;
-  font-weight: 500;
-  letter-spacing: -1.4px;
-  line-height: 1.2;
-}
-
-.page-intro {
-  max-width: var(--reading-width);
-  margin: 0;
+.label {
   color: var(--muted);
-  font-size: 16px;
-  line-height: 1.8;
 }
 
-/* =========================================
-   5. SHARED LINKS & INTERACTIONS
-========================================= */
-
-.project-title,
-.contact-link,
-.project-arrow,
-.project-back,
-.back {
-  transition: color 0.2s ease;
+.description {
+  max-width: 450px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
 }
 
-.project-link:hover .project-title,
-.project-link:hover .project-arrow,
-.contact-link:hover,
-.project-back:hover,
-.back:hover {
-  color: var(--accent);
-}
+/* 04. NAVIGATION
+   ----------------------------------------- */
 
-/* =========================================
-   6. HOMEPAGE
-========================================= */
-
-/* Main layout */
-
-.page-home main {
-  padding-top: 95px;
-}
-
-/* Header */
-
-.header {
-  margin-bottom: 36px;
-}
-
-.name {
-  margin: 0 0 25px;
-  font-size: 27px;
-  font-weight: 500;
-  letter-spacing: -1.4px;
-  line-height: 1.2;
-}
-
-/* Navigation */
-
-.nav {
+nav {
+  height: 75px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 12px;
-  font: 10px var(--mono);
-  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--line);
 }
 
 .nav-links {
   display: flex;
-  gap: 25px;
-}
-
-.nav-bio {
+  gap: 20px;
   color: var(--muted);
 }
 
-/* Biography toggle buttons */
+.nav-links a {
+  position: relative;
+  transition: color 0.2s ease;
+}
 
-.nav-links .bio-toggle {
-  appearance: none;
-  display: inline-block;
-  padding: 0 0 13px;
-  margin: 0 0 -13px;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  letter-spacing: inherit;
-  cursor: pointer;
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 3px;
+  height: 3px;
+  background: var(--text);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.6);
   transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
-.nav-links .bio-toggle:hover {
-  color: var(--accent);
-}
-
-.nav-links .bio-toggle.nav-current {
-  border-bottom-color: var(--accent);
+.nav-links a:hover,
+.nav-links a:focus-visible {
   color: var(--text);
 }
 
-/* Introduction */
-
-.page-home .intro {
-  max-width: 570px;
-  margin-bottom: 65px;
-  color: var(--text);
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
 }
 
-.page-home .intro p {
-  margin: 0;
-  font-size: 16px;
+.nav-links a:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: 5px;
+}
+
+/* 05. HOMEPAGE HERO
+   ----------------------------------------- */
+
+.hero {
+  padding: 125px 0 110px;
+}
+
+.eyebrow {
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin-bottom: 30px;
+  font-size: clamp(52px, 10vw, 82px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+}
+
+.hero-subtitle {
+  max-width: 440px;
+  color: var(--muted);
+  font-size: clamp(19px, 4vw, 25px);
+  line-height: 1.45;
+  letter-spacing: -0.045em;
+}
+
+.hero-description {
+  max-width: 390px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 13px;
   line-height: 1.8;
 }
 
-/* Consistent paragraph spacing in HERE and THERE */
-
-.page-home .intro p + p {
-  margin-top: 18px;
-}
-/* Ensure hidden biography content stays hidden */
-
-.bio-panel[hidden] {
-  display: none;
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 90px;
 }
 
-/* =========================================
-   7. SELECTED WORK
-========================================= */
+/* 06. GENERAL SECTIONS
+   ----------------------------------------- */
 
-.work {
-  margin-bottom: 65px;
-}
-
-.projects {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: project;
-}
-
-.projects li {
-  counter-increment: project;
+section {
+  padding: 65px 0;
   border-top: 1px solid var(--line);
 }
 
-.projects li:last-child {
-  border-bottom: 1px solid var(--line);
+.section-heading {
+  margin: 22px 0 25px;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
 }
 
-.project-link {
+.section-intro {
+  margin-bottom: 28px;
+}
+
+.section-footnote {
+  margin-top: 22px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+
+/* 07. PROJECTS — HOMEPAGE
+   ----------------------------------------- */
+
+.project {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) 16px;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  padding: 17px 0;
+  padding: 23px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.25s ease;
 }
 
-.project-number {
-  color: var(--accent);
-  font: 500 10px var(--mono);
+.project:hover {
+  padding-left: 8px;
 }
 
-.project-number::before {
-  content: '0' counter(project);
-}
-
-.project-title {
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: -0.25px;
-  line-height: 1.5;
-}
-
-.project-arrow,
-.contact-arrow {
+.project-index {
   color: var(--muted);
-  font: 12px var(--mono);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.03em;
 }
 
-/* =========================================
-   8. ELSEWHERE / CONTACT
-========================================= */
-
-.contact {
-  margin-bottom: 55px;
+.project h3 {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
-.contact-links {
+.project-tools {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  text-align: right;
+}
+
+.project span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* 08. TOOLKIT / SKILLS
+   ----------------------------------------- */
+
+.skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 27px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 9px;
+  margin-top: 25px;
 }
 
-.contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-}
-
-/* =========================================
-   9. FOOTER
-========================================= */
-
-.page-home .footer {
-  margin-bottom: 30px;
-}
-
-.page-home .footer p {
-  margin: 12px 0 0;
+.skill {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
   color: var(--muted);
-  font: 10px var(--mono);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+/* 09. ABOUT
+   ----------------------------------------- */
+
+#about .description p + p {
+  margin-top: 18px;
+}
+
+/* 10. NOTES — HOMEPAGE
+   ----------------------------------------- */
+
+.note-list {
+  margin-top: 30px;
+}
+
+.note-item {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.note-item:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.note-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
   letter-spacing: 0.04em;
 }
 
-/* =========================================
-   10. PROJECT ARTICLES
-========================================= */
-
-.page-project .container {
-  padding-top: 95px;
-  padding-bottom: 80px;
+.note-meta a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.project-back {
-  display: inline-block;
-  margin-bottom: 36px;
+.note-meta a:hover {
+  color: var(--text);
+}
+
+.note-title {
+  max-width: 440px;
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.035em;
+}
+
+.note-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.note-title a:hover {
   color: var(--muted);
-  font: 10px var(--mono);
-  letter-spacing: 0.06em;
 }
 
-.project-header {
-  margin-bottom: 40px;
+.note-summary {
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
 }
+
+.note-item:hover .note-meta span:last-child {
+  color: var(--text);
+}
+
+/* 11. CONTACT
+   ----------------------------------------- */
+
+.contact {
+  padding: 100px 0;
+}
+
+.contact h2 {
+  margin: 25px 0;
+  font-size: clamp(36px, 7vw, 55px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.07em;
+}
+
+.email-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* 12. SHARED FOOTER
+   ----------------------------------------- */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+footer span {
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+/* 13. SHARED LINKS
+   ----------------------------------------- */
+
+.back-link {
+  display: inline-block;
+  width: fit-content;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--text);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--muted);
+}
+
+.home-link {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 35px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--text);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.home-link:hover {
+  color: var(--muted);
+}
+
+/* 14. 404 PAGE
+   ----------------------------------------- */
+
+.error-page {
+  min-height: calc(100vh - 151px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 90px 0;
+  border-top: none;
+}
+
+.error-page .label {
+  margin-bottom: 30px;
+}
+
+.error-code {
+  margin-bottom: 35px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: clamp(80px, 18vw, 130px);
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+}
+
+.error-page h1 {
+  margin-bottom: 20px;
+  font-size: clamp(32px, 7vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.07em;
+}
+
+.error-page .description {
+  max-width: 400px;
+}
+
+/* 15. COMING SOON PAGE
+   ----------------------------------------- */
+
+.coming-soon-page {
+  min-height: calc(100vh - 151px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 90px 0;
+  border-top: none;
+}
+
+.coming-soon-page .label {
+  margin-bottom: 35px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: #a69a6d;
+  border-radius: 50%;
+}
+
+.coming-soon-page h1 {
+  margin-bottom: 25px;
+  font-size: clamp(40px, 8vw, 65px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.075em;
+}
+
+.coming-soon-page .description {
+  max-width: 420px;
+}
+
+/* 16. PROJECT DETAIL PAGES
+   ----------------------------------------- */
+
+/* Project hero */
+
+.project-hero {
+  padding: 105px 0 75px;
+}
+
+.project-hero .back-link {
+  margin-bottom: 65px;
+  color: var(--muted);
+}
+
+.project-hero .back-link:hover {
+  color: var(--text);
+}
+
+.project-number {
+  margin-bottom: 25px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.project-hero h1 {
+  margin-bottom: 25px;
+  font-size: clamp(39px, 8vw, 66px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.075em;
+}
+
+.project-hero .hero-subtitle {
+  max-width: 470px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Project metadata */
 
 .project-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 20px;
-  margin-bottom: 17px;
+  gap: 10px 25px;
+  margin-top: 45px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meta-label {
   color: var(--muted);
-  font: 10px var(--mono);
-  letter-spacing: 0.08em;
+  font-family: var(--mono);
+  font-size: 9px;
   text-transform: uppercase;
 }
 
-.project-heading {
-  margin: 0 0 14px;
-  font-size: 29px;
-  font-weight: 500;
-  letter-spacing: -1.4px;
-  line-height: 1.2;
+.meta-value {
+  font-size: 12px;
 }
 
-.project-intro {
-  max-width: var(--reading-width);
-  margin: 0;
+/* Project content */
+
+.project-hero + section {
+  border-top: 1px solid var(--line);
+}
+
+.project-hero ~ section {
+  padding: 55px 0;
+}
+
+.project-hero ~ section .section-heading {
+  margin: 22px 0;
+  font-size: 25px;
+}
+
+.project-hero ~ section .description p + p {
+  margin-top: 18px;
+}
+
+/* Detail lists */
+
+.detail-list {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.detail-list li {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.detail-list li::before {
+  content: '— ';
+  color: var(--muted);
+}
+
+/* Results */
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.result {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.result-value {
+  margin-bottom: 8px;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.result-label {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+/* Visualisations */
+
+.visual {
+  margin-top: 25px;
+}
+
+.visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.visual figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+/* Project links */
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.project-link {
+  display: inline-block;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--text);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.project-link:hover {
+  color: var(--text);
+}
+
+/* Next project */
+
+.next-project {
+  padding: 65px 0;
+  border-top: 1px solid var(--line);
+}
+
+.next-project a {
+  display: block;
+  margin-top: 20px;
+}
+
+.next-project h2 {
+  margin-top: 12px;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.next-project a:hover h2 {
+  color: var(--muted);
+}
+
+/* 17. NOTES — ARTICLE PAGES
+   ----------------------------------------- */
+
+/* Article header */
+
+.article-hero {
+  padding: 75px 0 55px;
+  /* border-bottom: 1px solid var(--line); */
+}
+
+.article-back {
+  display: inline-block;
+  margin-bottom: 65px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.article-back:hover {
+  color: var(--text);
+}
+
+.article-kicker {
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.article-hero h1 {
+  max-width: 550px;
+  margin-bottom: 22px;
+  font-size: clamp(39px, 8vw, 64px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.075em;
+}
+
+.article-deck {
+  max-width: 440px;
   color: var(--muted);
   font-size: 16px;
-  line-height: 1.8;
+  line-height: 1.75;
+}
+
+.article-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 35px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+/* Opening statement */
+
+.article-opening {
+  padding: 55px 25px;
+  margin: 0 -20px;
+  background: #eeece5;
+}
+
+.article-opening p {
+  max-width: 480px;
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.055em;
 }
 
 /* Article body */
 
-.article {
-  max-width: var(--reading-width);
+.article-body {
+  max-width: 510px;
+  margin: 0 auto;
+  padding: 65px 0;
 }
 
-.article section {
-  margin: 38px 0;
-}
-
-.article h2 {
-  margin: 0 0 16px;
-  color: var(--muted);
-  font: 500 10px var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.article h3 {
-  margin: 28px 0 12px;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.3px;
-}
-
-.article p {
-  margin: 0 0 18px;
+.article-body > p {
+  margin-bottom: 22px;
+  color: #55534d;
   font-size: 15px;
-  line-height: 1.75;
+  line-height: 1.95;
 }
 
-.article ul,
-.article ol {
-  padding-left: 22px;
-  margin: 16px 0;
+.article-body > p:last-of-type {
+  margin-bottom: 0;
 }
 
-.article li {
-  padding-left: 4px;
-  margin-bottom: 8px;
-  line-height: 1.7;
-}
+/* Article figures */
 
-/* Project figures */
-
-.figure {
-  margin: 34px 0;
-}
-
-.figure img,
-.figure svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.figure figcaption {
-  margin-top: 10px;
-  color: var(--muted);
-  font: 10px/1.7 var(--mono);
-}
-
-/* Project hero image */
-
-.project-hero {
-  width: 100%;
-  max-width: 480px;
-  margin: 28px auto;
-}
-
-.project-hero img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.figure-wide {
-  width: 100%;
-  margin: 34px 0;
-}
-
-/* Project metadata and links */
-
-.project-details {
-  display: grid;
-  gap: 17px;
-  margin: 35px 0;
-}
-
-.project-detail-label {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--muted);
-  font: 10px var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.project-detail-value {
-  font-size: 14px;
-}
-
-.project-source {
-  display: inline-block;
-  margin-top: 10px;
-  color: var(--accent);
-  font-size: 13px;
-}
-
-.project-footer {
-  margin-top: 50px;
-  padding-top: 18px;
+.article-figure {
+  margin: 45px 0;
+  padding: 25px 0;
   border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.figure-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
   color: var(--muted);
-  font: 10px var(--mono);
-  letter-spacing: 0.05em;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
 }
 
-/* =========================================
-   11. 404 & COMING SOON
-========================================= */
-
-.page-error main {
-  padding-top: 95px;
-}
-
-.page-error .header {
-  margin-bottom: 65px;
-}
-
-.page-error .nav {
-  padding-bottom: 0;
-}
-
-.page-error .content {
-  max-width: var(--reading-width);
-}
-
-.page-error .eyebrow {
-  margin-bottom: 20px;
-  color: var(--accent);
-}
-
-.page-error .heading {
-  margin: 0 0 17px;
-  font-size: 38px;
+.article-figure h2 {
+  margin-bottom: 10px;
+  font-size: 22px;
   font-weight: 500;
-  letter-spacing: -1.8px;
-  line-height: 1.2;
+  letter-spacing: -0.05em;
 }
 
-.page-error .heading span {
-  color: var(--accent);
-}
-
-.page-error .message {
-  max-width: 470px;
-  margin: 0;
+.figure-description {
+  max-width: 430px;
+  margin-bottom: 25px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.8;
 }
 
-/* =========================================
-   12. RESPONSIVE
-========================================= */
+/* Confusion matrix */
 
-@media (max-width: 600px) {
-  /* Shared layout */
-
-  .container {
-    width: calc(100% - 40px);
-  }
-
-  /* Homepage */
-
-  .page-home main {
-    padding-top: 65px;
-  }
-
-  .name {
-    margin-bottom: 23px;
-    font-size: 25px;
-  }
-
-  .page-home .header {
-    margin-bottom: 30px;
-  }
-
-  .page-home .intro {
-    margin-bottom: 53px;
-  }
-
-  .page-home .intro p {
-    font-size: 15px;
-  }
-
-  .work {
-    margin-bottom: 55px;
-  }
-
-  .project-link {
-    grid-template-columns: 25px minmax(0, 1fr) 14px;
-    gap: 10px;
-    padding: 16px 0;
-  }
-
-  .project-title {
-    font-size: 14px;
-  }
-
-  .contact {
-    margin-bottom: 45px;
-  }
-
-  /* Project articles */
-
-  .page-project .container {
-    padding-top: 65px;
-  }
-
-  .project-heading {
-    font-size: 25px;
-  }
-
-  .project-intro {
-    font-size: 15px;
-  }
-
-  .article section {
-    margin: 32px 0;
-  }
-
-  /* Error pages */
-
-  .page-error main {
-    padding-top: 65px;
-  }
-
-  .page-error .header {
-    margin-bottom: 55px;
-  }
-
-  .page-error .heading {
-    font-size: 33px;
-  }
-
-  .page-error .message {
-    font-size: 14px;
-  }
+.matrix-wrap {
+  width: 100%;
+  overflow-x: auto;
 }
 
-/* =========================================
-   13. SMALL MOBILE SCREENS
-========================================= */
+.confusion-matrix {
+  width: 100%;
+  min-width: 390px;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  text-align: center;
+}
 
-@media (max-width: 360px) {
-  .container {
-    width: calc(100% - 32px);
+.confusion-matrix caption {
+  padding: 0 0 12px;
+  color: var(--muted);
+  font-size: 9px;
+  text-align: left;
+}
+
+.confusion-matrix th {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.confusion-matrix tbody th {
+  text-align: left;
+}
+
+.confusion-matrix td {
+  padding: 20px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.confusion-matrix td strong {
+  display: block;
+  font-family: var(--sans);
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.confusion-matrix td span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.confusion-matrix .matrix-correct {
+  background: #eeece5;
+}
+
+.confusion-matrix .matrix-missed {
+  background: #e5dfd5;
+}
+
+.article-figure figcaption {
+  margin-top: 15px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+/* Article closing */
+
+.article-closing {
+  margin-top: 45px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.article-closing p {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+
+/* Article footer navigation */
+
+footer .article-back {
+  margin: 0;
+}
+
+/* 18. RESPONSIVE STYLES
+   ----------------------------------------- */
+
+@media (max-width: 500px) {
+  /* Homepage */
+
+  .hero {
+    padding: 90px 0;
   }
 
-  .page-home main,
-  .page-error main {
-    padding-top: 48px;
+  .hero-bottom {
+    margin-top: 65px;
   }
 
   .nav-links {
-    gap: 16px;
+    gap: 12px;
   }
 
-  .project-title {
-    font-size: 13px;
+  .hero-description {
+    max-width: 340px;
   }
 
-  .page-project .container {
-    padding-top: 48px;
+  .project {
+    grid-template-columns: 22px minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .project h3 {
+    font-size: 14px;
+  }
+
+  .project-tools {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
+    line-height: 1.6;
+  }
+
+  .note-meta {
+    font-size: 8px;
+  }
+
+  .note-title {
+    font-size: 16px;
+  }
+
+  /* 404 page */
+
+  .error-page {
+    padding: 75px 0;
+  }
+
+  /* Coming soon page */
+
+  .coming-soon-page {
+    padding: 75px 0;
+  }
+
+  /* Project detail pages */
+
+  .project-hero {
+    padding: 75px 0 55px;
+  }
+
+  .project-hero .back-link {
+    margin-bottom: 50px;
+  }
+
+  .project-meta {
+    gap: 20px;
+  }
+
+  .results {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Article pages */
+
+  .article-hero {
+    padding: 60px 0 45px;
+  }
+
+  .article-back {
+    margin-bottom: 50px;
+  }
+
+  .article-opening {
+    padding: 40px 20px;
+  }
+
+  .article-body {
+    padding: 45px 0;
+  }
+
+  .article-body > p {
+    font-size: 14px;
+  }
+
+  .article-figure {
+    margin: 35px 0;
   }
 }
 
-/* =========================================
-   14. ACCESSIBILITY
-========================================= */
+/* 19. REDUCED MOTION
+   ----------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
+  .nav-links a,
+  .nav-links a::after,
+  .project,
+  .note-meta a,
+  .note-title a,
+  .back-link,
+  .home-link,
+  .project-link,
+  .article-back {
+    transition: none;
   }
 }
 
-#there-content p {
-  margin: 0;
-  margin-top: 18px;
+/* 20 SCROLL BUTTON */
+/* SUBTLE SCROLL ARROW ANIMATION */
+.scroll-arrow {
+  display: inline-block;
+  margin-left: 4px;
+  animation: scroll-bounce 1.8s ease-in-out infinite;
 }
 
-#there-content p + p {
-  margin-top: 18px;
+@keyframes scroll-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
 }
 
-#there-content[hidden] {
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow {
+    animation: none;
+  }
 }

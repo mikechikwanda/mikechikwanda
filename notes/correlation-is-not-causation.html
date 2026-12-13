@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Correlation Is Not Causation | Mike Chikwanda</title>
+
+    <meta
+      name="description"
+      content="Why correlation doesn't necessarily mean causation, and why understanding relationships in data requires more than spotting patterns."
+    />
+    <meta name="author" content="Mike Chikwanda" />
+
+    <link
+      rel="canonical"
+      href="https://mikechikwanda.com/notes/correlation-is-not-causation.html"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_ZA" />
+    <meta property="og:site_name" content="Mike Chikwanda" />
+    <meta property="og:title" content="Correlation Is Not Causation" />
+    <meta
+      property="og:description"
+      content="Why relationships in data don't always tell us what is causing what."
+    />
+    <meta
+      property="og:url"
+      content="https://mikechikwanda.com/notes/correlation-is-not-causation.html"
+    />
+    <meta property="article:section" content="Statistics and Data Science" />
+    <meta property="article:published_time" content="2026-12-13" />
+    <meta property="article:author" content="https://mikechikwanda.com/" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Correlation Is Not Causation" />
+    <meta
+      name="twitter:description"
+      content="Why relationships in data don't always tell us what is causing what."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Global Stylesheet -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Correlation Is Not Causation",
+        "description": "Why correlation doesn't necessarily mean causation, and why understanding relationships in data requires more than spotting patterns.",
+        "articleSection": "Statistics and Data Science",
+        "keywords": [
+          "Correlation",
+          "Causation",
+          "Statistical Analysis",
+          "Confounding Variables",
+          "Data Science",
+          "Hypothesis Testing"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Mike Chikwanda",
+          "url": "https://mikechikwanda.com/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Mike Chikwanda",
+          "url": "https://mikechikwanda.com/"
+        },
+        "datePublished": "2026-12-13",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://mikechikwanda.com/notes/correlation-is-not-causation.html"
+        },
+        "url": "https://mikechikwanda.com/notes/correlation-is-not-causation.html",
+        "inLanguage": "en-ZA",
+        "isAccessibleForFree": true
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="container">
+      <main id="main-content">
+        <article>
+          <!-- ARTICLE HEADER -->
+          <header class="article-hero">
+            <a
+              href="../index.html#notes"
+              class="article-back"
+              aria-label="Return to all notes"
+            >
+              ← ALL NOTES
+            </a>
+
+            <p class="article-kicker">NOTE 02 / STATISTICS / DATA SCIENCE</p>
+
+            <h1>Correlation is not causation.</h1>
+
+            <p class="article-deck">
+              Why relationships in data don't always tell us what is causing
+              what.
+            </p>
+
+            <div class="article-meta">
+              <span>
+                BY MIKE CHIKWANDA /
+                <time datetime="2026-12-13">13 DECEMBER 2026</time>
+              </span>
+              <span>3 MIN READ</span>
+            </div>
+          </header>
+
+          <!-- OPENING STATEMENT -->
+          <div class="article-opening">
+            <p>
+              Imagine looking at data and discovering that ice cream sales
+              increase around the same time as drowning incidents.
+            </p>
+          </div>
+
+          <!-- ARTICLE BODY -->
+          <div class="article-body">
+            <p>Interesting, isn't it?</p>
+
+            <p>
+              Does this mean eating ice cream makes people more likely to drown?
+              Probably not. Unless we're missing something rather important
+              about ice cream.
+            </p>
+
+            <p>A more likely explanation is a third variable: temperature.</p>
+
+            <p>
+              During warmer months, more people buy ice cream. More people also
+              head to beaches, swimming pools and other places where drowning
+              incidents can occur.
+            </p>
+
+            <p>
+              So, ice cream sales and drowning incidents may move together, but
+              one doesn't necessarily cause the other. Both may be influenced by
+              something else.
+            </p>
+
+            <p>
+              This is a classic illustration of correlation versus causation.
+            </p>
+
+            <p>
+              There's also a logical fallacy worth knowing here:
+              <em>post hoc ergo propter hoc</em>, which roughly translates to
+              "after this, therefore because of this."
+            </p>
+
+            <p>
+              It's the mistake of assuming that because one event follows
+              another, the first event must have caused the second. Sequence
+              alone isn't evidence of causation. And neither is correlation.
+            </p>
+
+            <p>
+              This matters just as much in Data Science. Imagine analysing a
+              company's marketing data and noticing that sales increase shortly
+              after an email campaign is sent. It's tempting to conclude that
+              the campaign drove the increase.
+            </p>
+
+            <p>
+              But what if the campaign coincided with a payday promotion, a
+              seasonal spike in demand or another marketing initiative?
+              Suddenly, attributing the increase to that one email becomes a
+              little less convincing.
+            </p>
+
+            <p>
+              This is why simply identifying a relationship isn't enough. We
+              need to ask what else might be influencing it.
+            </p>
+
+            <p>
+              Data Science gives us tools to investigate these relationships,
+              test hypotheses and get closer to understanding cause and effect.
+              But the tools are only as useful as the questions we ask and the
+              assumptions we challenge.
+            </p>
+
+            <p>
+              The next time two variables move together, resist the urge to
+              declare a discovery just yet.
+            </p>
+
+            <!-- CLOSING -->
+            <div class="article-closing">
+              <p>
+                Sometimes, the relationship is real. The explanation is where
+                things get interesting.
+              </p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <!-- FOOTER -->
+      <footer>
+        <span>© 2026 MIKE CHIKWANDA</span>
+        <span>LEARN / BUILD / REPEAT</span>
+      </footer>
+    </div>
+  </body>
+</html>
