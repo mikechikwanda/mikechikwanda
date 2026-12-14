@@ -1,56 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-ZA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- SEO -->
-    <title>Mike Chikwanda | Data Scientist</title>
+    <meta name="theme-color" content="#f8f8f6" />
+
+    <!-- Primary SEO -->
+    <title>Mike Chikwanda | Data Scientist & Financial Analytics</title>
 
     <meta
       name="description"
-      content="Mike Chikwanda is a data scientist focused on machine learning, data analysis, predictive modelling and practical problem-solving with data."
+      content="Mike Chikwanda is a data scientist with a background in Economics, specialising in financial analytics, credit risk modelling, fraud detection and data science. Personal portfolio coming soon."
     />
-    <meta name="author" content="Mike Chikwanda" />
-    <meta name="theme-color" content="#F5F3EE" />
 
+    <meta
+      name="keywords"
+      content="Mike Chikwanda, Data Scientist, Financial Analytics, Data Science, Economics, Credit Risk Modelling, Fraud Detection, South Africa"
+    />
+
+    <meta name="author" content="Mike Chikwanda" />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://mikechikwanda.com/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Mike Chikwanda" />
     <meta property="og:title" content="Mike Chikwanda | Data Scientist" />
     <meta
       property="og:description"
-      content="Data science, machine learning, data analysis and practical problem-solving."
+      content="Exploring the intersection of data science, economics and financial analytics. Personal portfolio coming soon."
     />
     <meta property="og:url" content="https://mikechikwanda.com/" />
+    <meta property="og:site_name" content="Mike Chikwanda" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Mike Chikwanda | Data Scientist" />
     <meta
       name="twitter:description"
-      content="Data science, machine learning, data analysis and practical problem-solving."
+      content="Data science and financial analytics. Personal portfolio coming soon."
     />
-
-    <!-- Google Fonts: New Design -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Global Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css" />
-
-    <!-- Favicons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="shortcut icon" href="/favicon.ico" />
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -59,278 +48,156 @@
         "@type": "Person",
         "name": "Mike Chikwanda",
         "url": "https://mikechikwanda.com/",
+        "email": "mailto:hello@mikechikwanda.com",
         "jobTitle": "Data Scientist",
-        "description": "Data Scientist focused on machine learning, data analysis, predictive modelling and practical problem-solving.",
-        "sameAs": [
-          "https://www.linkedin.com/in/mike-chikwanda/",
-          "https://github.com/mikechikwanda/"
-        ],
+        "description": "Data scientist with a background in Economics and an interest in financial analytics, credit risk modelling and fraud detection.",
         "knowsAbout": [
           "Data Science",
-          "Machine Learning",
-          "Data Analysis",
-          "Predictive Modelling",
-          "Statistical Analysis",
-          "Data Visualisation"
+          "Financial Analytics",
+          "Economics",
+          "Credit Risk Modelling",
+          "Fraud Detection",
+          "Machine Learning"
         ]
       }
     </script>
+
+    <style>
+      :root {
+        --bg: #f8f8f6;
+        --text: #20201e;
+        --muted: #858580;
+        --line: #e5e5e0;
+        --accent: #52796f;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 7%;
+      }
+
+      main {
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .content {
+        width: 100%;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 28px;
+      }
+
+      h1 {
+        font-size: clamp(48px, 8vw, 82px);
+        line-height: 1.04;
+        letter-spacing: -5px;
+        font-weight: 500;
+        margin-bottom: 28px;
+      }
+
+      h1 span {
+        color: var(--muted);
+      }
+
+      .description {
+        max-width: 430px;
+        color: #777771;
+        font-size: 15px;
+        line-height: 1.9;
+        margin-bottom: 42px;
+      }
+
+      .contact {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 13px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid var(--line);
+        transition: border-color 0.2s ease;
+      }
+
+      .contact:hover {
+        border-color: var(--accent);
+      }
+
+      .contact:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 5px;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 28px 24px;
+        }
+
+        h1 {
+          letter-spacing: -3px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
   </head>
 
   <body>
-    <div class="container">
-      <!-- NAVIGATION -->
-      <nav>
-        <a href="#" class="logo">MIKE CHIKWANDA >> PORTFOLIO</a>
+    <main>
+      <section class="content" aria-labelledby="page-title">
+        <p class="eyebrow">Data Science · Financial Analytics</p>
 
-        <div class="nav-links">
-          <a href="#about">BIO</a>
-          <a href="#work">WORK</a>
-          <a href="#notes">NOTES</a>
-          <a href="#contact">CHAT</a>
-        </div>
-      </nav>
+        <h1 id="page-title">
+          Something<br />
+          <span>is taking shape.</span>
+        </h1>
 
-      <main>
-        <!-- HERO -->
-        <header class="hero">
-          <p class="eyebrow">
-            DATA SCIENTIST / DATA SCIENCE (PGDIP) / BCOM ECONOMICS (HONS)
-          </p>
+        <p class="description">
+          I'm currently working on putting this space together. A place to share
+          projects, ideas and explorations at the intersection of data science
+          and finance. Check back soon.
+        </p>
 
-          <h1>
-            Mike<br />
-            Chikwanda.
-          </h1>
-
-          <p class="hero-subtitle">
-            Making sense of data. Finding meaning in numbers.
-          </p>
-
-          <p class="hero-description">
-            An independent collection of work and thinking at the intersection
-            of finance, economics and data science.
-          </p>
-
-          <div class="hero-bottom meta">
-            <span>ECONOMICS × DATA SCIENCE</span>
-            <span>
-              SCROLL TO EXPLORE
-              <span class="scroll-arrow" aria-hidden="true">↓</span>
-            </span>
-          </div>
-        </header>
-
-        <!-- 01 / ABOUT -->
-        <section id="about">
-          <p class="label">01 / BIO</p>
-
-          <h2 class="section-heading">The Aha-Moment! <br /></h2>
-
-          <div class="description">
-            <p>
-              I've always been fascinated by how data can help solve financial
-              problems. That drew me to Economics. During my undergraduate
-              degree, I explored econometrics, investment analysis and
-              forecasting, which deepened my curiosity about making sense of the
-              financial world through numbers.
-            </p>
-
-            <p>
-              Then came the aha! moment: data science! Suddenly, things got even
-              more interesting. Put finance and data science in the same room,
-              and you get to do cool stuff like credit risk modelling, fraud
-              detection and plenty more.
-            </p>
-
-            <p>
-              Beyond the numbers, I enjoy sharing what I know, learning what I
-              don't, and hopefully making data science feel a little less like
-              rocket science.
-            </p>
-          </div>
-        </section>
-
-        <!-- 02 / SELECTED WORK -->
-        <section id="work">
-          <p class="label">02 / WORK</p>
-
-          <h2 class="section-heading">Learning by Building.</h2>
-
-          <p class="description section-intro">
-            A growing collection of data science and machine learning projects,
-            exploring ideas, building models and finding practical ways to make
-            sense of data.
-          </p>
-
-          <div class="project-list">
-            <a href="coming-soon.html" class="project">
-              <span class="project-index">01</span>
-
-              <h3>Credit Risk Modelling & Default Prediction</h3>
-
-              <span class="project-tools">PYTHON / SCIKIT-LEARN ↗</span>
-            </a>
-
-            <a href="coming-soon.html" class="project">
-              <span class="project-index">02</span>
-
-              <h3>Fraud Detection & Transaction Analysis</h3>
-
-              <span class="project-tools">SQL / PYTHON / SCIKIT-LEARN ↗</span>
-            </a>
-
-            <a href="coming-soon.html" class="project">
-              <span class="project-index">03</span>
-
-              <h3>Model Monitoring & Drift Detection</h3>
-
-              <span class="project-tools">
-                PYTHON / SCIKIT-LEARN / EVIDENTLY ↗
-              </span>
-            </a>
-
-            <a href="coming-soon.html" class="project">
-              <span class="project-index">04</span>
-
-              <h3>Data Visualisation & Reporting</h3>
-
-              <span class="project-tools">SQL / POWER BI ↗</span>
-            </a>
-          </div>
-
-          <p class="section-footnote">
-            SELECTED PROJECTS · MORE WORK IN DEVELOPMENT
-          </p>
-        </section>
-
-        <!-- 03 / NOTES -->
-        <section id="notes">
-          <p class="label">03 / NOTES</p>
-
-          <h2 class="section-heading">Things Worth Writing About</h2>
-
-          <p class="description section-intro">
-            A collection of my writings on data science and machine learning.
-            Exploring concepts, questioning assumptions and sharing ideas that
-            shape how I think about data.
-          </p>
-
-          <div class="note-list">
-            <article class="note-item">
-              <div class="note-meta">
-                <span>NOTE 01</span>
-                <a href="./notes/beyond-accuracy.html">READ NOTE ↗</a>
-              </div>
-
-              <h3 class="note-title">
-                <a href="notes/beyond-accuracy.html">
-                  Beyond accuracy: evaluating a credit risk model.
-                </a>
-              </h3>
-
-              <p class="note-summary">
-                Why a model's accuracy tells only part of the story,
-                particularly when the cost of getting a prediction wrong
-                matters.
-              </p>
-            </article>
-
-            <article class="note-item">
-              <div class="note-meta">
-                <span>NOTE 02</span>
-                <a href="./notes/correlation-is-not-causation.html">
-                  READ NOTE ↗
-                </a>
-              </div>
-
-              <h3 class="note-title">
-                <a href="notes/correlation-is-not-causation.html">
-                  Correlation is not causation.
-                </a>
-              </h3>
-
-              <p class="note-summary">
-                Why relationships in data don't always tell us what is causing
-                what.
-              </p>
-            </article>
-
-            <article class="note-item">
-              <div class="note-meta">
-                <span>NOTE 03</span>
-                <a href="./notes/understanding-model-drift.html">
-                  READ NOTE ↗
-                </a>
-              </div>
-
-              <h3 class="note-title">
-                <a href="./notes/understanding-model-drift.html">
-                  Understanding model drift beyond the metrics.
-                </a>
-              </h3>
-
-              <p class="note-summary">
-                What happens when the patterns a model learned no longer reflect
-                the world it is trying to understand?
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <!-- 04 / TOOLKIT -->
-        <section id="toolkit">
-          <p class="label">04 / TOOLKIT</p>
-
-          <h2 class="section-heading">The Tools Behind the Thinking.</h2>
-
-          <p class="description">
-            Technologies and methods I use to investigate, analyse and
-            communicate data.
-          </p>
-
-          <div class="skills">
-            <span class="skill">SQL</span>
-            <span class="skill">PYTHON</span>
-            <span class="skill">NUMPY</span>
-            <span class="skill">PANDAS</span>
-            <span class="skill">MATPLOTLIB</span>
-            <span class="skill">SEABORN</span>
-            <span class="skill">JUPYTER</span>
-            <span class="skill">SCIKIT-LEARN</span>
-            <span class="skill">XGBOOST</span>
-            <span class="skill">STATSMODELS</span>
-            <span class="skill">POWER BI</span>
-            <span class="skill">GIT</span>
-          </div>
-        </section>
-
-        <!-- 05 / CONTACT -->
-        <section class="contact" id="contact">
-          <p class="label">05 / CHAT</p>
-
-          <h2>What's Next?</h2>
-
-          <p class="description">
-            Always open to interesting possibilities, good ideas and
-            conversations that lead somewhere.
-          </p>
-
-          <a
-            href="mailto:hello@mikechikwanda.com"
-            target="_blank"
-            class="email-link"
-          >
-            LET'S TALK ↗
-          </a>
-        </section>
-      </main>
-
-      <!-- FOOTER -->
-      <footer>
-        <span>© 2026 MIKE CHIKWANDA</span>
-        <span>LEARN / BUILD / REPEAT</span>
-      </footer>
-    </div>
+        <a
+          class="contact"
+          href="mailto:hello@mikechikwanda.com"
+          aria-label="Email Mike Chikwanda"
+        >
+          Get in touch <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </main>
   </body>
 </html>
